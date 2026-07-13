@@ -110,7 +110,7 @@ class RobloxRPC:
         self.rpcs = []
         self.connected = False
         self.is_studio = False
-        self.server_type = "Serveur Public"
+        self.server_type = ""
         self.current_place_id = None
         self.game_info = None
         self.user_icon = fetch_user_headshot(self.user_id)
@@ -165,7 +165,7 @@ class RobloxRPC:
             if self.game_info["icon"] and not self.is_studio:
                 kwargs["large_image"] = self.game_info["icon"]
             kwargs["large_text"] = self.game_info["name"]
-            if not self.is_studio:
+            if not self.is_studio and self.server_type:
                 kwargs["state"] = self.server_type
             
         if self.custom_rpc_data:
